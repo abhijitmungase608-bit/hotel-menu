@@ -36,7 +36,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({ isOpen
           </div>
           <div>
             <h3 className="text-lg font-bold text-white">Reset Password</h3>
-            <p className="text-xs text-slate-400">Hotel Munu Owner Access Recovery</p>
+            <p className="text-xs text-slate-400">Hotel Menu Owner Access Recovery</p>
           </div>
         </div>
 
@@ -44,7 +44,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({ isOpen
         <div className="mb-5 p-3.5 bg-orange-500/10 border border-orange-500/20 rounded-2xl text-xs space-y-1">
           <div className="font-bold text-orange-400">💡 Default Demo Password</div>
           <p className="text-slate-300">
-            Default test account password is <span className="font-mono bg-slate-950 px-1.5 py-0.5 rounded text-orange-300">123456</span> for email <span className="font-mono text-slate-200">owner@hotelmunu.com</span>.
+            Default test account password is <span className="font-mono bg-slate-950 px-1.5 py-0.5 rounded text-orange-300">123456</span> for email <span className="font-mono text-slate-200">owner@hotelmenu.com</span>.
           </p>
         </div>
 
@@ -60,7 +60,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({ isOpen
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="owner@hotelmunu.com"
+                placeholder="owner@hotelmenu.com"
                 className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-orange-500 transition"
               />
             </div>

@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 
 const PLATFORM_UPI_ID = '8010947110@ybl';
-const PLATFORM_NAME = 'Hotel Munu SaaS';
+const PLATFORM_NAME = 'Hotel Menu SaaS';
 
 export const SubscriptionTab: React.FC = () => {
   const { currentRestaurant, updateRestaurantProfile, showToast } = useApp();
@@ -61,7 +61,7 @@ export const SubscriptionTab: React.FC = () => {
     if (!selectedPlanForPayment) return;
 
     const amount = selectedPlanForPayment.price;
-    const note = `Hotel Munu ${selectedPlanForPayment.name.replace(/\s+/g, '')}`;
+    const note = `Hotel Menu ${selectedPlanForPayment.name.replace(/\s+/g, '')}`;
     const upiUri = `upi://pay?pa=${PLATFORM_UPI_ID}&pn=${encodeURIComponent(
       PLATFORM_NAME
     )}&am=${amount}&cu=INR&tn=${encodeURIComponent(note)}`;
@@ -529,7 +529,7 @@ export const SubscriptionTab: React.FC = () => {
             <HelpCircle className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-black text-base text-white">How Hotel Munu Subscription Works</h3>
+            <h3 className="font-black text-base text-white">How Hotel Menu Subscription Works</h3>
             <p className="text-xs text-slate-400">15-day free onboarding followed by simple, transparent UPI renewal</p>
           </div>
         </div>
@@ -642,7 +642,7 @@ export const SubscriptionTab: React.FC = () => {
                 href={`upi://pay?pa=${PLATFORM_UPI_ID}&pn=${encodeURIComponent(
                   PLATFORM_NAME
                 )}&am=${selectedPlanForPayment.price}&cu=INR&tn=${encodeURIComponent(
-                  `Hotel Munu ${selectedPlanForPayment.name}`
+                  `Hotel Menu ${selectedPlanForPayment.name}`
                 )}`}
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-800 underline pt-1"
               >

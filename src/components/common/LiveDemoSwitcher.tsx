@@ -66,7 +66,7 @@ export const LiveDemoSwitcher: React.FC = () => {
                 setDashboardTab('overview');
               }}
               className="flex items-center gap-2.5 hover:opacity-90 transition text-left group cursor-pointer"
-              title="Go to Hotel Munu Dashboard"
+              title="Go to Hotel Menu Dashboard"
             >
               <img
                 src={currentRestaurant.branding.logo}

@@ -3,15 +3,15 @@ import type { Restaurant, Category, MenuItem, Table, Order, Coupon, User } from 
 export const initialRestaurants: Restaurant[] = [
   {
     id: 'rest-1',
-    slug: 'hotel-munu',
-    name: 'Hotel Munu',
+    slug: 'hotel-menu',
+    name: 'Hotel Menu',
     tagline: 'Authentic Taste • Pure Dining Experience',
     description: 'Serving delicious tandoori starters, rich curries, hand-rolled breads, aromatic biryanis, and traditional desserts prepared with fresh spices.',
     cuisineTypes: ['North Indian', 'Tandoor', 'Mughlai', 'Chinese'],
     address: 'Station Road, Near City Center, Pune, MH 411001',
     phone: '+91 98765 43210',
     whatsappNumber: '919876543210',
-    upiId: 'hotelmunu@upi',
+    upiId: 'hotelmenu@upi',
     openingTime: '11:00 AM',
     closingTime: '11:30 PM',
     isOpen: true,
@@ -42,15 +42,15 @@ export const initialRestaurants: Restaurant[] = [
   },
   {
     id: 'rest-2',
-    slug: 'cafe-munu',
-    name: 'Munu Artisan Cafe',
+    slug: 'cafe-menu',
+    name: 'Menu Artisan Cafe',
     tagline: 'Fresh Brews, Gourmet Burgers & Wood-Fired Pizza',
     description: 'Specialty coffee, artisanal sourdough pizzas, gourmet smash burgers, and homemade desserts in an aesthetic cozy environment.',
     cuisineTypes: ['Cafe', 'Italian', 'Fast Food'],
     address: 'High Street, Baner, Pune, MH 411045',
     phone: '+91 98111 22334',
     whatsappNumber: '919811122334',
-    upiId: 'cafemunu@upi',
+    upiId: 'cafemenu@upi',
     openingTime: '09:00 AM',
     closingTime: '11:00 PM',
     isOpen: true,
@@ -262,7 +262,7 @@ export const initialCoupons: Coupon[] = [
   {
     id: 'cpn-1',
     restaurantId: 'rest-1',
-    code: 'MUNU20',
+    code: 'MENU20',
     description: 'Get 20% OFF on dining bills above ₹300',
     discountType: 'PERCENT',
     discountValue: 20,
@@ -358,7 +358,7 @@ export const initialOrders: Order[] = [
     ],
     subtotal: 700,
     discountAmount: 100,
-    couponCode: 'MUNU20',
+    couponCode: 'MENU20',
     taxAmount: 30,
     totalAmount: 630,
     status: 'NEW',
@@ -372,6 +372,6 @@ export const initialOrders: Order[] = [
 ];
 
 export const demoUsers: User[] = [
-  { id: 'usr-1', name: 'Abhijit Mungase', email: 'owner@hotelmunu.com', role: 'OWNER', restaurantId: 'rest-1' },
-  { id: 'usr-2', name: 'Admin', email: 'admin@munu.io', role: 'ADMIN' },
+  { id: 'usr-1', name: 'Abhijit Mungase', email: 'owner@hotelmenu.com', role: 'OWNER', restaurantId: 'rest-1' },
+  { id: 'usr-2', name: 'Admin', email: 'admin@menu.io', role: 'ADMIN' },
 ];
