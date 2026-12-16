@@ -39,7 +39,7 @@ export const AuthModal: React.FC = () => {
         authProvider: 'password',
       });
     } else {
-      loginWithCredentials(email || 'owner@hotelmunu.com', password);
+      loginWithCredentials(email || 'owner@hotelmenu.com', password);
     }
   };
 
@@ -56,7 +56,7 @@ export const AuthModal: React.FC = () => {
           </button>
           <div className="flex items-center gap-2 mb-2">
             <span className="text-2xl">🍕</span>
-            <span className="font-black tracking-tight text-2xl">Munu.</span>
+            <span className="font-black tracking-tight text-2xl">Menu.</span>
             <span className="text-[10px] uppercase font-bold bg-white/20 px-2 py-0.5 rounded-full">
               Smart POS
             </span>
@@ -112,7 +112,7 @@ export const AuthModal: React.FC = () => {
                 className="flex items-center justify-center gap-1.5 px-2.5 py-1.5 bg-white hover:bg-orange-50 border border-orange-200 rounded-xl text-[11px] font-bold text-slate-800 shadow-xs transition hover:border-orange-400 cursor-pointer"
               >
                 <Utensils className="w-3.5 h-3.5 text-orange-600" />
-                Hotel Munu
+                Hotel Menu
               </button>
               <button
                 type="button"
@@ -191,7 +191,7 @@ export const AuthModal: React.FC = () => {
               <input
                 type="email"
                 required
-                placeholder="owner@hotelmunu.com"
+                placeholder="owner@hotelmenu.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"

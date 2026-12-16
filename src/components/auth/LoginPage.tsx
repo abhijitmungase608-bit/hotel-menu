@@ -2,12 +2,12 @@ import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { GoogleAuthModal } from './GoogleAuthModal';
 import { ForgotPasswordModal } from './ForgotPasswordModal';
-import { ChefHat, Eye, EyeOff, Sparkles, ArrowRight, Shield, Utensils } from 'lucide-react';
+import { ChefHat, Eye, EyeOff, ArrowRight, ArrowLeft, Shield, Utensils } from 'lucide-react';
 
 export const LoginPage: React.FC = () => {
   const { loginWithCredentials, loginAs, setCurrentView, showToast } = useApp();
 
-  const [email, setEmail] = useState('owner@hotelmunu.com');
+  const [email, setEmail] = useState('owner@hotelmenu.com');
   const [password, setPassword] = useState('123456');
   const [showPassword, setShowPassword] = useState(false);
   const [isGoogleModalOpen, setIsGoogleModalOpen] = useState(false);
@@ -64,14 +64,29 @@ export const LoginPage: React.FC = () => {
 
         {/* LEFT / TOP SECTION: Brand Logo & Poetic Slogan */}
         <div className="relative z-10 p-6 sm:p-10 flex flex-col justify-between w-full md:w-[45%] shrink-0 min-h-[160px] md:min-h-auto">
-          {/* Top Logo */}
-          <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-lg bg-white/15 backdrop-blur-md flex items-center justify-center text-white border border-white/20">
-              <ChefHat className="w-4 h-4" />
-            </div>
-            <span className="text-sm font-black tracking-widest text-white uppercase drop-shadow-sm">
-              MUNU.
-            </span>
+          {/* Top Logo & Back to Overview */}
+          <div className="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => setCurrentView('landing')}
+              className="flex items-center gap-2.5 cursor-pointer group"
+              title="Back to Platform Overview"
+            >
+              <div className="w-7 h-7 rounded-lg bg-white/15 backdrop-blur-md flex items-center justify-center text-white border border-white/20 group-hover:bg-white/25 transition">
+                <ChefHat className="w-4 h-4" />
+              </div>
+              <span className="text-sm font-black tracking-widest text-white uppercase drop-shadow-sm">
+                MENU.
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setCurrentView('landing')}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-[11px] font-semibold text-white border border-white/20 transition cursor-pointer"
+            >
+              <ArrowLeft className="w-3 h-3" />
+              <span>Overview</span>
+            </button>
           </div>
 
           {/* Hero Slogan */}
@@ -186,7 +201,7 @@ export const LoginPage: React.FC = () => {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="owner@hotelmunu.com"
+                  placeholder="owner@hotelmenu.com"
                   className="w-full border-b border-slate-300 focus:border-slate-900 pb-1.5 text-xs font-medium text-slate-800 focus:outline-none transition placeholder:text-slate-300 bg-transparent"
                 />
               </div>

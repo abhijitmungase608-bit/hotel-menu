@@ -115,7 +115,7 @@ export const GoogleAuthModal: React.FC<GoogleAuthModalProps> = ({
               <h3 className="text-lg font-bold text-slate-900">
                 {isRegisterMode ? 'Sign up with Google' : 'Sign in with Google'}
               </h3>
-              <p className="text-xs text-slate-500">to continue to Hotel Munu Smart OS</p>
+              <p className="text-xs text-slate-500">to continue to Hotel Menu Smart OS</p>
             </div>
           </div>
 
@@ -251,7 +251,7 @@ export const GoogleAuthModal: React.FC<GoogleAuthModalProps> = ({
           <div className="mt-5 pt-4 border-t border-slate-100 flex items-start gap-2 text-[10px] text-slate-400">
             <Shield className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
             <p>
-              To continue, Google will share your name, email address, language preference, and profile picture with Hotel Munu.
+              To continue, Google will share your name, email address, language preference, and profile picture with Hotel Menu.
             </p>
           </div>
         </div>

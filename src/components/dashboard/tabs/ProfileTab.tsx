@@ -70,7 +70,7 @@ export const ProfileTab: React.FC = () => {
   const [whatsapp, setWhatsapp] = useState(currentRestaurant.whatsappNumber);
   const [address, setAddress] = useState(currentRestaurant.address);
   const [googleMapsUrl, setGoogleMapsUrl] = useState(currentRestaurant.googleMapsUrl || '');
-  const [upiId, setUpiId] = useState(currentRestaurant.upiId || 'hotelmunu@upi');
+  const [upiId, setUpiId] = useState(currentRestaurant.upiId || 'hotelmenu@upi');
   const [fssaiNumber, setFssaiNumber] = useState(currentRestaurant.fssaiNumber || '11521034000123');
   const [gstRatePercent, setGstRatePercent] = useState<number>(currentRestaurant.gstRatePercent || 5);
 
@@ -809,7 +809,7 @@ export const ProfileTab: React.FC = () => {
               type="text"
               value={upiId}
               onChange={(e) => setUpiId(e.target.value)}
-              placeholder="e.g. hotelmunu@upi"
+              placeholder="e.g. hotelmenu@upi"
               className="w-full px-3.5 py-2.5 text-xs font-mono font-bold text-indigo-900 border border-slate-200 rounded-xl focus:outline-none focus:border-orange-500 bg-indigo-50/20"
             />
           </div>

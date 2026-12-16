@@ -137,7 +137,7 @@ export const CustomerMenu: React.FC = () => {
           <div className="flex items-center gap-1.5">
             <span>🔥</span>
             <span>
-              Flat 20% OFF on dining bills! Code: <strong className="bg-white/20 px-1 py-0.2 rounded font-mono">MUNU20</strong>
+              Flat 20% OFF on dining bills! Code: <strong className="bg-white/20 px-1 py-0.2 rounded font-mono">MENU20</strong>
             </span>
           </div>
         </div>

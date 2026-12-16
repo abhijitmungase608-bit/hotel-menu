@@ -22,6 +22,7 @@ import {
 } from '../data/mockData';
 import { playNewOrderSound } from '../utils/sound';
 import confetti from 'canvas-confetti';
+import { api } from '../services/api';
 
 interface ToastMessage {
   id: string;
@@ -150,7 +151,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Navigation
   const [currentView, setCurrentView] = useState<'login' | 'register' | 'dashboard' | 'menu' | 'admin' | 'landing'>(() => {
-    if (typeof window === 'undefined') return 'login';
+    if (typeof window === 'undefined') return 'landing';
     const params = new URLSearchParams(window.location.search);
     const mode = params.get('mode');
     const table = params.get('table');
@@ -159,16 +160,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (!isStaff && (mode === 'dining' || mode === 'customer' || Boolean(table) || view === 'menu')) {
       return 'menu';
     }
-    if (view === 'dashboard' || view === 'admin' || view === 'login' || view === 'register') return view;
-    const savedUser = localStorage.getItem('munu_v4_user');
+    if (view === 'dashboard' || view === 'admin' || view === 'login' || view === 'register' || view === 'landing') return view;
+    const savedUser = localStorage.getItem('menu_v4_user');
     if (savedUser) return 'dashboard';
-    return 'login';
+    return 'landing';
   });
 
   const [activeRestaurantSlug, setActiveRestaurantSlug] = useState<string>(() => {
-    if (typeof window === 'undefined') return 'hotel-munu';
+    if (typeof window === 'undefined') return 'hotel-menu';
     const params = new URLSearchParams(window.location.search);
-    return params.get('restaurant') || 'hotel-munu';
+    return params.get('restaurant') || 'hotel-menu';
   });
 
   const [selectedTableNumber, setSelectedTableNumber] = useState<string>(() => {
@@ -187,7 +188,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const isCustomer = params.get('mode') === 'dining' || params.get('mode') === 'customer' || params.has('table');
     const isStaff = params.has('staff') || params.has('demo');
     if (isCustomer && !isStaff) return null; // Guest customer
-    const saved = localStorage.getItem('munu_v4_user');
+    const saved = localStorage.getItem('menu_v4_user');
     if (saved) {
       try {
         return JSON.parse(saved);
@@ -215,34 +216,34 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
 
-  // Data from LocalStorage (munu_v4_) or Defaults
+  // Data from LocalStorage (menu_v4_) or Defaults
   const [restaurants, setRestaurants] = useState<Restaurant[]>(() => {
-    const saved = localStorage.getItem('munu_v4_restaurants');
+    const saved = localStorage.getItem('menu_v4_restaurants');
     return saved ? JSON.parse(saved) : initialRestaurants;
   });
 
   const [categories, setCategories] = useState<Category[]>(() => {
-    const saved = localStorage.getItem('munu_v4_categories');
+    const saved = localStorage.getItem('menu_v4_categories');
     return saved ? JSON.parse(saved) : initialCategories;
   });
 
   const [menuItems, setMenuItems] = useState<MenuItem[]>(() => {
-    const saved = localStorage.getItem('munu_v4_menu_items');
+    const saved = localStorage.getItem('menu_v4_menu_items');
     return saved ? JSON.parse(saved) : initialMenuItems;
   });
 
   const [tables, setTables] = useState<Table[]>(() => {
-    const saved = localStorage.getItem('munu_v4_tables');
+    const saved = localStorage.getItem('menu_v4_tables');
     return saved ? JSON.parse(saved) : initialTables;
   });
 
   const [orders, setOrders] = useState<Order[]>(() => {
-    const saved = localStorage.getItem('munu_v4_orders');
+    const saved = localStorage.getItem('menu_v4_orders');
     return saved ? JSON.parse(saved) : initialOrders;
   });
 
   const [coupons, setCoupons] = useState<Coupon[]>(() => {
-    const saved = localStorage.getItem('munu_v4_coupons');
+    const saved = localStorage.getItem('menu_v4_coupons');
     return saved ? JSON.parse(saved) : initialCoupons;
   });
 
@@ -254,27 +255,27 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Save changes to localStorage
   useEffect(() => {
-    localStorage.setItem('munu_v4_restaurants', JSON.stringify(restaurants));
+    localStorage.setItem('menu_v4_restaurants', JSON.stringify(restaurants));
   }, [restaurants]);
 
   useEffect(() => {
-    localStorage.setItem('munu_v4_categories', JSON.stringify(categories));
+    localStorage.setItem('menu_v4_categories', JSON.stringify(categories));
   }, [categories]);
 
   useEffect(() => {
-    localStorage.setItem('munu_v4_menu_items', JSON.stringify(menuItems));
+    localStorage.setItem('menu_v4_menu_items', JSON.stringify(menuItems));
   }, [menuItems]);
 
   useEffect(() => {
-    localStorage.setItem('munu_v4_tables', JSON.stringify(tables));
+    localStorage.setItem('menu_v4_tables', JSON.stringify(tables));
   }, [tables]);
 
   useEffect(() => {
-    localStorage.setItem('munu_v4_orders', JSON.stringify(orders));
+    localStorage.setItem('menu_v4_orders', JSON.stringify(orders));
   }, [orders]);
 
   useEffect(() => {
-    localStorage.setItem('munu_v4_coupons', JSON.stringify(coupons));
+    localStorage.setItem('menu_v4_coupons', JSON.stringify(coupons));
   }, [coupons]);
 
   // Handle URL hash or query params if any
@@ -303,6 +304,43 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
     handleUrlState();
   }, []);
+
+  // Fetch and hydrate data from MongoDB backend if running
+  useEffect(() => {
+    const hydrateFromBackend = async () => {
+      try {
+        const res = await api.restaurants.getAll();
+        if (res?.success && Array.isArray(res.data) && res.data.length > 0) {
+          setRestaurants(res.data);
+          const activeRest = res.data.find((r) => r.slug === activeRestaurantSlug) || res.data[0];
+          if (activeRest) {
+            const [catsRes, itemsRes, tablesRes, ordersRes] = await Promise.allSettled([
+              api.menu.getCategories(activeRest.id),
+              api.menu.getItems(activeRest.id),
+              api.tables.getTables(activeRest.id),
+              api.orders.getOrders(activeRest.id),
+            ]);
+
+            if (catsRes.status === 'fulfilled' && catsRes.value?.data?.length) {
+              setCategories(catsRes.value.data);
+            }
+            if (itemsRes.status === 'fulfilled' && itemsRes.value?.data?.length) {
+              setMenuItems(itemsRes.value.data);
+            }
+            if (tablesRes.status === 'fulfilled' && tablesRes.value?.data?.length) {
+              setTables(tablesRes.value.data);
+            }
+            if (ordersRes.status === 'fulfilled' && ordersRes.value?.data?.length) {
+              setOrders(ordersRes.value.data);
+            }
+          }
+        }
+      } catch {
+        // Backend offline or local mode - fallback gracefully to localStorage
+      }
+    };
+    hydrateFromBackend();
+  }, [activeRestaurantSlug]);
 
   // Real-time synchronization across browser tabs using BroadcastChannel
   useEffect(() => {
@@ -490,7 +528,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
 
     setCurrentUser(newUser);
-    localStorage.setItem('munu_v4_user', JSON.stringify(newUser));
+    localStorage.setItem('menu_v4_user', JSON.stringify(newUser));
     setActiveRestaurantSlug(uniqueSlug);
     setCurrentView('dashboard');
     setIsAuthModalOpen(false);
@@ -505,6 +543,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } catch (e) {
       // ignore
     }
+
+    // Sync to MongoDB backend asynchronously
+    api.auth.register({
+      restaurantName: cleanName,
+      ownerName: data.ownerName.trim(),
+      email: data.email.trim(),
+      phone: cleanPhone,
+      password: data.password,
+      cuisine: data.cuisine,
+      authProvider: data.authProvider,
+    }).catch(() => {
+      // Backend offline handled smoothly by localStorage & state
+    });
 
     showToast(
       '🎉 Restaurant Registered Successfully!',
@@ -547,7 +598,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
 
     setCurrentUser(user);
-    localStorage.setItem('munu_v4_user', JSON.stringify(user));
+    localStorage.setItem('menu_v4_user', JSON.stringify(user));
     if (matchedRest) setActiveRestaurantSlug(matchedRest.slug);
     setCurrentView('dashboard');
     setIsAuthModalOpen(false);
@@ -562,7 +613,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     showToast(
       'Signed in with Google',
-      `Welcome ${user.name}! Accessing ${matchedRest?.name || 'Hotel Munu'} dashboard.`,
+      `Welcome ${user.name}! Accessing ${matchedRest?.name || 'Hotel Menu'} dashboard.`,
       'success'
     );
   };
@@ -579,7 +630,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (emailOrPhone.toLowerCase().includes('admin')) {
       const adminUser = demoUsers[1];
       setCurrentUser(adminUser);
-      localStorage.setItem('munu_v4_user', JSON.stringify(adminUser));
+      localStorage.setItem('menu_v4_user', JSON.stringify(adminUser));
       setCurrentView('admin');
       showToast('Admin Logged In', 'Welcome to Super Admin Console', 'success');
       return true;
@@ -588,14 +639,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const user: User = {
       id: `usr-${Date.now()}`,
       name: rest?.name ? `${rest.name} Owner` : 'Hotel Owner',
-      email: emailOrPhone.includes('@') ? emailOrPhone : `${emailOrPhone}@hotelmunu.com`,
+      email: emailOrPhone.includes('@') ? emailOrPhone : `${emailOrPhone}@hotelmenu.com`,
       role: 'OWNER',
       restaurantId: rest.id,
       authProvider: 'password',
     };
 
     setCurrentUser(user);
-    localStorage.setItem('munu_v4_user', JSON.stringify(user));
+    localStorage.setItem('menu_v4_user', JSON.stringify(user));
     if (rest) setActiveRestaurantSlug(rest.slug);
     setCurrentView('dashboard');
     setIsAuthModalOpen(false);
@@ -613,13 +664,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (role === 'ADMIN') {
       const adminUser = demoUsers[1];
       setCurrentUser(adminUser);
-      localStorage.setItem('munu_v4_user', JSON.stringify(adminUser));
+      localStorage.setItem('menu_v4_user', JSON.stringify(adminUser));
       setCurrentView('admin');
       showToast('Admin Logged In', 'Welcome to Super Admin Console', 'success');
     } else {
       const user = { ...demoUsers[0], restaurantId };
       setCurrentUser(user);
-      localStorage.setItem('munu_v4_user', JSON.stringify(user));
+      localStorage.setItem('menu_v4_user', JSON.stringify(user));
       const rest = restaurants.find((r) => r.id === restaurantId);
       if (rest) setActiveRestaurantSlug(rest.slug);
       setCurrentView('dashboard');
@@ -629,9 +680,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const logout = () => {
-    localStorage.removeItem('munu_v4_user');
+    localStorage.removeItem('menu_v4_user');
     setCurrentUser(null);
-    setCurrentView('login');
+    setCurrentView('landing');
     showToast('Logged Out', 'You have been signed out successfully', 'info');
   };
 
